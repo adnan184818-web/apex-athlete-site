@@ -1,0 +1,253 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apex Athlete — Premium Gym Gear & Supplements</title>
+  <meta name="description" content="Competition-grade barbells, power racks & science-backed supplements for serious lifters. Subscribe & save. Fast shipping." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo="> 
+  <style>
+    /* Mobile-first CSS: Apex Athlete starter styles (deep charcoal, electric blue accents) */
+    :root{--bg:#111214;--card:#ffffff;--accent:#00a8ff;--accent2:#a8ff00;--muted:#9aa1a8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#111;background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}/* Top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:#0f0f10;color:#fff;font-size:.9rem}
+.topbar .left{display:flex;gap:.6rem;align-items:center}
+.badge{background:#0b0b0b;padding:.25rem .5rem;border-radius:6px;border:1px solid #222;color:#9aa1a8;font-size:.8rem}
+
+header{padding:1rem;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent)}
+.brand{display:flex;gap:.6rem;align-items:center}
+.brand h1{margin:0;font-size:1.1rem;color:#fff;letter-spacing:.4px}
+
+/* Hero */
+.hero{position:relative;padding:1rem 1rem 2rem;color:#fff}
+.hero .media{background-image:url('https://images.unsplash.com/photo-1546484959-f0d4a6b5b3d9?ixlib=rb-4.0.3');background-size:cover;background-position:center;border-radius:12px;height:260px;display:flex;align-items:flex-end;padding:1rem}
+.hero h2{margin:0;font-size:1.4rem}
+.hero p{margin:.4rem 0;color:var(--muted)}
+.cta-row{display:flex;gap:.6rem;margin-top:.6rem}
+.btn{background:var(--accent);color:#fff;padding:.7rem 1rem;border-radius:8px;font-weight:700;border:none;display:inline-block}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.12)}
+
+/* Categories */
+.categories{display:flex;gap:.6rem;padding:1rem;overflow:auto}
+.cat{min-width:140px;background:#0c0c0d;border-radius:10px;padding:.8rem;border:1px solid #1a1a1b}
+.cat h3{color:#fff;margin:0;font-size:1rem}
+.cat p{color:var(--muted);font-size:.8rem;margin:.3rem 0 0}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;padding:1rem;background:var(--bg)}
+.card{background:var(--card);border-radius:10px;padding:.6rem;color:#111}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.card h4{margin:.4rem 0 .15rem;font-size:1rem}
+.price-row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800}
+.add{background:var(--accent);color:#fff;padding:.5rem .6rem;border-radius:8px;border:none}
+
+/* Bundles */
+.bundle{display:flex;gap:.6rem;padding:1rem;overflow:auto}
+.bundle .b{min-width:220px;background:#111;padding:.8rem;border-radius:10px;color:#fff}
+
+/* Testimonials */
+.testi{padding:1rem}
+.testi .item{background:#0d0d0d;padding:.8rem;border-radius:8px;color:#fff;margin-bottom:.6rem}
+
+/* Blog */
+.blog-list{display:flex;gap:.6rem;padding:1rem;overflow:auto}
+.post{min-width:220px;background:#fff;padding:.8rem;border-radius:8px}
+
+/* Footer */
+footer{padding:1rem;color:#fff;font-size:.9rem}
+
+/* Modal (product) */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.modal .sheet{background:#fff;width:100%;border-radius:12px 12px 0 0;padding:1rem;max-height:80vh;overflow:auto}
+
+/* Exit popup */
+.exit{position:fixed;right:12px;bottom:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));padding:12px;border-radius:10px;color:#111;font-weight:700;display:none}
+
+/* Small screens adjustments */
+@media(min-width:700px){
+  .hero .media{height:420px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .categories{justify-content:center}
+}
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left"><div class="badge">Lab Tested</div><div class="badge">Fast Shipping</div></div>
+    <div class="right">📞 Support</div>
+  </div>  <header>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="brand"><img src="" alt="" style="width:36px;height:36px;border-radius:6px;background:#000;margin-right:.5rem"><h1>Apex Athlete</h1></div>
+      <div style="display:flex;gap:.6rem;align-items:center"><button class="btn" onclick="openCart()">Cart (0)</button></div>
+    </div>
+  </header>  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="media">
+        <div>
+          <h2>Built for Heavy Days. Engineered for Results.</h2>
+          <p>Competition-grade equipment & science-backed supplements for serious athletes.</p>
+          <div class="cta-row">
+            <button class="btn" onclick="scrollToSection('bundles')">Shop The Pre-Workout Stack</button>
+            <button class="btn ghost" onclick="scrollToSection('shop')">Shop Equipment</button>
+          </div>
+        </div>
+      </div>
+    </section><!-- CATEGORIES -->
+<section class="categories">
+  <div class="cat"><h3>Supplements</h3><p>Pre-workout, Protein, Creatine</p></div>
+  <div class="cat"><h3>Equipment</h3><p>Racks, Bars, Plates</p></div>
+  <div class="cat"><h3>Apparel</h3><p>Training essentials</p></div>
+</section>
+
+<!-- TOP SELLERS -->
+<section style="padding:0 1rem">
+  <h3 style="color:#fff;margin:8px 0">Top Sellers</h3>
+  <div class="grid" id="shop">
+    <!-- sample product -->
+    <div class="card" data-id="p1">
+      <img src="https://images.unsplash.com/photo-1598970434795-0c54fe7c0642" alt="20kg Power Bar">
+      <h4>Competition Power Bar — 20kg</h4>
+      <div style="color:var(--muted);font-size:.85rem">28.5mm — 2200lb tensile</div>
+      <div class="price-row"><div class="price">₹12,499</div><button class="add" onclick="openProduct('p1')">View</button></div>
+    </div>
+    <div class="card" data-id="p2">
+      <img src="https://images.unsplash.com/photo-1583454110554-21f1f1b7a7d1" alt="Bumper Plates">
+      <h4>Competition Bumper Plates — Set</h4>
+      <div style="color:var(--muted);font-size:.85rem">High-density bumpers</div>
+      <div class="price-row"><div class="price">₹8,999</div><button class="add" onclick="openProduct('p2')">View</button></div>
+    </div>
+    <div class="card" data-id="p3">
+      <img src="https://images.unsplash.com/photo-1517964105003-137c3b4e2a5e" alt="Pre Workout">
+      <h4>Pre-Workout — Apex Surge</h4>
+      <div style="color:var(--muted);font-size:.85rem">Clinically dosed energy & pump</div>
+      <div class="price-row"><div class="price">₹2,249</div><button class="add" onclick="openProduct('p3')">View</button></div>
+    </div>
+    <div class="card" data-id="p4">
+      <img src="https://images.unsplash.com/photo-1562774052-9b6a01efb2f8" alt="Massage Gun">
+      <h4>Pro Massage Gun</h4>
+      <div style="color:var(--muted);font-size:.85rem">Percussive therapy — 5 speeds</div>
+      <div class="price-row"><div class="price">₹9,499</div><button class="add" onclick="openProduct('p4')">View</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLES -->
+<section id="bundles" style="padding-top:1rem">
+  <h3 style="color:#fff;margin:8px 1rem">Power Stacks</h3>
+  <div class="bundle">
+    <div class="b">
+      <h4>Powerlifter Stack</h4>
+      <p>Creatine + Pre-Workout + Shaker</p>
+      <p style="font-weight:800">Save 15% — ₹14,999</p>
+      <button class="btn" onclick="addBundle()">Get The Stack</button>
+    </div>
+    <div class="b">
+      <h4>Recovery Pack</h4>
+      <p>Protein + Massage Gun</p>
+      <p style="font-weight:800">Save 12% — ₹11,999</p>
+      <button class="btn" onclick="addBundle()">Get Recovery</button>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section style="padding:1rem;color:#fff">
+  <div style="background:#0d0d0d;padding:1rem;border-radius:10px">
+    <h3>Subscribe & Save 10%</h3>
+    <p style="color:var(--muted)">Auto-refill monthly so you never miss a workout.</p>
+    <div style="display:flex;gap:.6rem;margin-top:.6rem;">
+      <select id="subFreq" style="flex:1;padding:.6rem;border-radius:8px;border:none"> 
+        <option value="30">Every 30 days</option>
+        <option value="60">Every 60 days</option>
+        <option value="90">Every 90 days</option>
+      </select>
+      <button class="btn" onclick="subscribeNow()">Subscribe & Save</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <h3 style="color:#fff;margin:8px 1rem">Athlete Reviews</h3>
+  <div class="item">"Serious gear. Bar feels perfect." — R. (5★)</div>
+  <div class="item">"Pre-workout actually works without crash." — M. (5★)</div>
+</section>
+
+<!-- BLOG -->
+<section style="padding-top:1rem">
+  <h3 style="color:#fff;margin:8px 1rem">From the Athlete Hub</h3>
+  <div class="blog-list">
+    <div class="post"><h4>4-Week Strength Plan</h4><p style="font-size:.85rem;color:#333">Train smarter: progressive overload template.</p></div>
+    <div class="post"><h4>Nutrition for Mass</h4><p style="font-size:.85rem;color:#333">How to hit calorie & protein targets.</p></div>
+    <div class="post"><h4>Recovery Protocols</h4><p style="font-size:.85rem;color:#333">Tools & timing for faster gains.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT / LOYALTY TEASER -->
+<section style="padding:1rem;color:#fff">
+  <h3>About Apex Athlete</h3>
+  <p style="color:var(--muted)">Built by coaches & engineers. We test every batch and prioritize performance-grade materials.</p>
+  <div style="background:#0d0d0d;padding:.8rem;border-radius:8px;margin-top:.6rem;color:#fff">Loyalty: Bronze → Silver → Gold — unlock free shipping & early drops. <button class="btn" style="display:inline-block;margin-left:.6rem">Join Loyalty</button></div>
+</section>
+
+  </main>  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div>© Apex Athlete</div>
+      <div style="color:var(--muted)">Trust: Lab Tested • 30-day Returns • Secure Checkout</div>
+    </div>
+  </footer>  <!-- Product Modal (sheet) -->  <div class="modal" id="modal">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div id="modalContent"></div>
+      <div style="display:flex;gap:.6rem;margin-top:.6rem"><button class="btn" onclick="addToCartModal()">Add to Cart</button><button class="btn ghost" onclick="closeModal()">Close</button></div>
+    </div>
+  </div>  <!-- Exit intent small bubble -->  <div class="exit" id="exitPopup">Get 10% OFF — Tap to copy code: APEX10</div>  <script>
+    // SAMPLE data (would be populated from a product JSON in production)
+    const PRODUCTS = {
+      p1:{id:'p1',title:'Competition Power Bar — 20kg',price:12499,desc:'28.5mm shaft. 2200 lb tensile strength.',images:['https://images.unsplash.com/photo-1598970434795-0c54fe7c0642']},
+      p2:{id:'p2',title:'Competition Bumper Plates — Set',price:8999,desc:'High-density rubber plates, calibrated.' ,images:['https://images.unsplash.com/photo-1583454110554-21f1f1b7a7d1']},
+      p3:{id:'p3',title:'Pre-Workout — Apex Surge',price:2249,desc:'Clinically dosed energy blend.' ,images:['https://images.unsplash.com/photo-1517964105003-137c3b4e2a5e']},
+      p4:{id:'p4',title:'Pro Massage Gun',price:9499,desc:'5-speed percussive therapy device.' ,images:['https://images.unsplash.com/photo-1562774052-9b6a01efb2f8']}
+    }
+
+    // CART (localStorage simple cart for static demo)
+    const CARTKEY='apex_cart_v1'
+    function getCart(){return JSON.parse(localStorage.getItem(CARTKEY)||'[]')}
+    function saveCart(c){localStorage.setItem(CARTKEY,JSON.stringify(c));updateCartCount()}
+    function updateCartCount(){const c=getCart();document.querySelector('header .btn').innerText=`Cart (${c.reduce((s,i)=>s+i.qty,0)})`}
+    updateCartCount()
+
+    function openProduct(id){const p=PRODUCTS[id];const el=document.getElementById('modalContent');el.innerHTML=`<h3>${p.title}</h3><img src="${p.images[0]}" style="width:100%;height:160px;object-fit:cover;border-radius:8px"><p style='color:#333'>${p.desc}</p><div style='font-weight:800'>₹${p.price}</div><label style='display:block;margin-top:.6rem'><input type='checkbox' id='subToggle'> Subscribe & Save 10%</label>`;document.getElementById('modal').style.display='flex';document.getElementById('modal').dataset.pid=id}
+    function closeModal(){document.getElementById('modal').style.display='none'}
+    function addToCartModal(){const pid=document.getElementById('modal').dataset.pid;const qty=1;const sub=document.getElementById('subToggle')?.checked;let cart=getCart();const exists=cart.find(i=>i.id===pid);if(exists)exists.qty+=qty;else cart.push({id:pid,qty,sub});saveCart(cart);closeModal();alert('Added to cart')}
+
+    function addBundle(){const cart=getCart();cart.push({id:'bundle_power',qty:1});saveCart(cart);alert('Bundle added — open cart to checkout')}
+
+    function openCart(){const c=getCart();let s='Your Cart:\n';if(!c.length){s+='(empty)'}else c.forEach(i=>{const p=PRODUCTS[i.id]||{title:i.id,price:0};s+=`${p.title||i.id} x${i.qty} ${i.sub?'- Subscribed':''} \n`});alert(s)}
+
+    function subscribeNow(){const f=document.getElementById('subFreq').value;alert('Subscribed on frequency: '+f+' days — demo mode')}
+
+    // Exit intent: on mobile, consider back button or 8s idle
+    let exitShown=false
+    function showExit(){if(exitShown) return;exitShown=true;const e=document.getElementById('exitPopup');e.style.display='inline-block';setTimeout(()=>e.style.display='none',8000)}
+    // show after 8s for demo
+    setTimeout(showExit,8000)
+
+    // Light-weight scroll helper
+    function scrollToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+    // small on-load improvements
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') showExit()})
+
+    // Simple keyboard support for modal
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()})
+
+    // load example - to illustrate product count
+    if(!localStorage.getItem('apex_demo')){localStorage.setItem('apex_demo',1);saveCart([])}
+  </script></body>
+</html>
